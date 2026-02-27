@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momos Break 🥟 | Stuffing of LOVE in Every Momo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #ff6b6b;
+            --accent: #ffeaa7;
+            --dark: #2d3436;
+            --light: #fff5f5;
+            --white: #ffffff;
+            --gray: #636e72;
+            --light-gray: #f8f9fa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-emoji {
+            font-size: 60px;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        .preloader-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            font-size: 32px;
+        }
+
+        .nav-logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .navbar:not(.scrolled) .nav-logo-text {
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--dark);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .navbar:not(.scrolled) .nav-links a {
+            color: var(--white);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .navbar:not(.scrolled) .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .navbar:not(.scrolled) .nav-links a::after {
+            background: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-order-btn {
+            background: var(--primary) !important;
+            color: var(--white) !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-order-btn:hover {
+            background: var(--primary-dark) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-order-btn::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .navbar:not(.scrolled) .hamburger span {
+            background: var(--white);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.9), rgba(192, 57, 43, 0.85)), 
+                        url('https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--white);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title .highlight {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+            font-size: 64px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-owner {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-red {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-red:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-momo-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Emojis */
+        .floating-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: floatEmoji 8s linear infinite;
+        }
+
+        @keyframes floatEmoji {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-badge-card {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .about-badge-card .number {
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .about-badge-card .label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .about-content h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content h2 span {
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-feature-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .about-feature-text {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--white);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.05);
+        }
+
+        .menu-card-img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .menu-card-badge.veg {
+            background: #27ae60;
+        }
+
+        .menu-card-content {
+            padding: 20px;
+        }
+
+        .menu-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .menu-card-desc {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .menu-card-price small {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .menu-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #f39c12;
+            font-size: 14px;
+        }
+
+        .menu-card-rating span {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* Specialties Section */
+        .specialties {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialties::before {
+            content: '🥟';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            right: -50px;
+            top: -50px;
+        }
+
+        .specialties .section-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .specialties .section-title {
+            color: var(--white);
+        }
+
+        .specialties .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .specialty-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .specialty-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .specialty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .specialty-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .specialty-desc {
+            font-size: 13px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-gray);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-stars {
+            color: #f39c12;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .testimonial-location {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(231, 76, 60, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 30px;
+            color: var(--white);
+        }
+
+        /* Timing & Location */
+        .info {
+            background: var(--light-gray);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            color: var(--primary);
+        }
+
+        .timing-list {
+            list-style: none;
+        }
+
+        .timing-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+        }
+
+        .timing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .timing-list li .day {
+            font-weight: 600;
+        }
+
+        .timing-list li .time {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .timing-list li .closed {
+            color: var(--gray);
+        }
+
+        .location-info {
+            margin-bottom: 20px;
+        }
+
+        .location-info p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .location-info p i {
+            color: var(--primary);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #dfe6e9, #b2bec3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .map-placeholder i {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .map-placeholder span {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Contact / Order Section */
+        .contact {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-form {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-form h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .contact-form p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .contact-info-side h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-info-side > p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-info-icon i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .contact-info-detail h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .contact-info-detail p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--white);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-link.instagram {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+        }
+
+        .social-link.whatsapp {
+            background: #25D366;
+        }
+
+        .social-link.facebook {
+            background: #1877F2;
+        }
+
+        .social-link.phone {
+            background: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand p {
+            color: #b2bec3;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b2bec3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b2bec3;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #b2bec3;
+            font-size: 13px;
+        }
+
+        .footer-bottom a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+            z-index: 998;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            animation: whatsappPulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes whatsappPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 999;
+            padding: 80px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+        }
+
+        .mobile-menu-links li {
+            margin-bottom: 5px;
+        }
+
+        .mobile-menu-links a {
+            display: block;
+            padding: 12px 0;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Counter Animation */
+        .counter-section {
+            background: var(--white);
+            padding: 60px 0;
+        }
+
+        .counter-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .counter-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .counter-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .counter-label {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: #2ecc71;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 42px;
+            }
+            .hero-title .highlight {
+                font-size: 50px;
+            }
+            .specialty-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-title .highlight {
+                font-size: 42px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 180px;
+            }
+
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            .hero-title .highlight {
+                font-size: 34px;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .specialty-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 200px;
+            }
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-emoji">🥟</div>
+            <div class="preloader-text">Momos Break</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-icon">🥟</span>
+                <span class="nav-logo-text">Momos Break</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-order-btn">Order Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu-links">
+            <li><a href="#home" class="mobile-link">🏠 Home</a></li>
+            <li><a href="#about" class="mobile-link">💝 About</a></li>
+            <li><a href="#menu" class="mobile-link">🥟 Menu</a></li>
+            <li><a href="#gallery" class="mobile-link">📸 Gallery</a></li>
+            <li><a href="#reviews" class="mobile-link">⭐ Reviews</a></li>
+            <li><a href="#contact" class="mobile-link">📞 Contact</a></li>
+            <li><a href="#contact" class="mobile-link" style="color: var(--primary);">🛒 Order Now</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-emojis">
+            <span class="floating-emoji" style="left: 10%; animation-delay: 0s; animation-duration: 7s;">🥟</span>
+            <span class="floating-emoji" style="left: 25%; animation-delay: 2s; animation-duration: 9s;">❤️</span>
+            <span class="floating-emoji" style="left: 40%; animation-delay: 4s; animation-duration: 6s;">🥟</span>
+            <span class="floating-emoji" style="left: 60%; animation-delay: 1s; animation-duration: 8s;">🌶️</span>
+            <span class="floating-emoji" style="left: 75%; animation-delay: 3s; animation-duration: 7s;">🥟</span>
+            <span class="floating-emoji" style="left: 90%; animation-delay: 5s; animation-duration: 10s;">💕</span>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Open Now · 10 AM to 9 PM
+                </div>
+                <h1 class="hero-title">
+                    You'll Get Stuffing of<br>
+                    <span class="highlight">LOVE</span><br>
+                    in Our Momos 🥟❤️
+                </h1>
+                <p class="hero-subtitle">
+                    Handcrafted with fresh ingredients and a whole lot of love. 
+                    Every bite tells a story of passion and flavor!
+                </p>
+                <p class="hero-owner">
+                    🥀 By <strong>&nbsp;Sakshi Deshmukh</strong>&nbsp; · Pali
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">
+                        <i class="fas fa-utensils"></i> View Menu
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-phone"></i> Order Now
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">106+</div>
+                        <div class="stat-label">Happy Followers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">★ Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">16+</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&h=600&fit=crop" alt="Delicious Momos" class="hero-momo-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <div class="counter-section">
+        <div class="counter-grid">
+            <div class="counter-item">
+                <div class="counter-icon">🥟</div>
+                <div class="counter-number" data-target="5000">0</div>
+                <div class="counter-label">Momos Served</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-icon">😊</div>
+                <div class="counter-number" data-target="1200">0</div>
+                <div class="counter-label">Happy Customers</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-icon">⭐</div>
+                <div class="counter-number" data-target="500">0</div>
+                <div class="counter-label">5-Star Reviews</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-icon">🍜</div>
+                <div class="counter-number" data-target="12">0</div>
+                <div class="counter-label">Varieties</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&h=700&fit=crop" alt="About Momos Break" class="about-img">
+                    <div class="about-badge-card">
+                        <div class="number">100%</div>
+                        <div class="label">Fresh & Hygienic</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">Our Story</span>
+                    <h2>Made with <span>Love</span> & Fresh Ingredients 🥀</h2>
+                    <p>
+                        Welcome to <strong>Momos Break</strong> — a cozy little spot by <strong>Sakshi Deshmukh</strong> in the heart of Pali! 
+                        What started as a passion for making the perfect momos has turned into a beloved local favorite. 
+                        Every momo we craft is stuffed with love, fresh veggies, and authentic spices that'll make you come back for more.
+                    </p>
+                    <p>
+                        We believe food is not just about taste — it's about the feeling, the warmth, and the memories you create. 
+                        At Momos Break, we serve not just momos but an experience filled with love! ❤️
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🌿</div>
+                            <span class="about-feature-text">Fresh Ingredients Daily</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🧑‍🍳</div>
+                            <span class="about-feature-text">Handcrafted with Care</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">🧼</div>
+                            <span class="about-feature-text">100% Hygienic</span>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">💰</div>
+                            <span class="about-feature-text">Affordable Prices</span>
+                        </div>
+                    </div>
+                    <a href="#menu" class="btn btn-red">
+                        <i class="fas fa-utensils"></i> Explore Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu" id="menu">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">🥟 Our Menu</span>
+                <h2 class="section-title">Delicious Varieties for You</h2>
+                <p class="section-subtitle">From steamy classics to spicy tandoori — we've got momos for every mood!</p>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="menu-tab active" data-filter="all">All</button>
+                <button class="menu-tab" data-filter="veg">🟢 Veg</button>
+                <button class="menu-tab" data-filter="nonveg">🔴 Non-Veg</button>
+                <button class="menu-tab" data-filter="special">⭐ Special</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="section specialties">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">✨ Why Choose Us</span>
+                <h2 class="section-title">What Makes Us Special</h2>
+                <p class="section-subtitle">There's a reason our customers keep coming back for more!</p>
+            </div>
+            <div class="specialty-grid">
+                <div class="specialty-card">
+                    <div class="specialty-icon">🥟</div>
+                    <h3 class="specialty-title">Fresh Momos</h3>
+                    <p class="specialty-desc">Made fresh to order, never pre-cooked. Every piece is crafted with perfection.</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">🌶️</div>
+                    <h3 class="specialty-title">Special Chutney</h3>
+                    <p class="specialty-desc">Our signature spicy chutney is a secret recipe that adds the perfect kick!</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">❤️</div>
+                    <h3 class="specialty-title">Made with Love</h3>
+                    <p class="specialty-desc">Every momo is filled with love. That's our not-so-secret ingredient!</p>
+                </div>
+                <div class="specialty-card">
+                    <div class="specialty-icon">💸</div>
+                    <h3 class="specialty-title">Best Prices</h3>
+                    <p class="specialty-desc">Premium taste at pocket-friendly prices. Quality food for everyone!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📸 Gallery</span>
+                <h2 class="section-title">Feast Your Eyes</h2>
+                <p class="section-subtitle">A peek into our kitchen and the deliciousness we create every day!</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&h=600&fit=crop" alt="Momos Gallery">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=400&h=300&fit=crop" alt="Momos Gallery">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&h=300&fit=crop" alt="Momos Gallery">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?w=400&h=300&fit=crop" alt="Momos Gallery">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=300&fit=crop" alt="Momos Gallery">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="reviews">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">⭐ Reviews</span>
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Don't just take our word for it — hear from our happy momo lovers!</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best momos in Pali! The stuffing is so fresh and the chutney is absolutely amazing. I visit every weekend with my friends. 10/10 recommend! 🥟❤️"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div>
+                            <div class="testimonial-name">Rahul Patil</div>
+                            <div class="testimonial-location">Pali</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"You can literally taste the love in every momo! Sakshi tai makes the best momos. The tandoori momos are to die for. Hygienic and super tasty!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">P</div>
+                        <div>
+                            <div class="testimonial-name">Priya Sharma</div>
+                            <div class="testimonial-location">Pali</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Amazing taste at such affordable prices! The fried momos with cheese are my absolute favorite. Great place to hang out with friends. Must visit!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">A</div>
+                        <div>
+                            <div class="testimonial-name">Amit Jadhav</div>
+                            <div class="testimonial-location">Pali</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="section info" id="info">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📍 Visit Us</span>
+                <h2 class="section-title">Find Us Here</h2>
+                <p class="section-subtitle">We're conveniently located near the Primary Health Centre in Pali!</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-clock"></i> Opening Hours</h3>
+                    <ul class="timing-list">
+                        <li>
+                            <span class="day">Monday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Tuesday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Wednesday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Thursday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Friday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Saturday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">Sunday</span>
+                            <span class="time">10:00 AM – 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                    <div class="location-info">
+                        <p>
+                            <i class="fas fa-location-dot"></i>
+                            Malhar Sankul, Near Primary Health Centre, Pali
+                        </p>
+                        <p>
+                            <i class="fas fa-phone"></i>
+                            Call us for orders & reservations
+                        </p>
+                        <p>
+                            <i class="fas fa-motorcycle"></i>
+                            Delivery available in Pali area
+                        </p>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Malhar Sankul, Near PHC, Pali</span>
+                        <a href="https://maps.google.com/?q=Malhar+Sankul+Pali" target="_blank" class="btn btn-red" style="padding: 8px 20px; font-size: 13px;">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📞 Get in Touch</span>
+                <h2 class="section-title">Order or Reach Out</h2>
+                <p class="section-subtitle">Want to place a bulk order or have any questions? We'd love to hear from you!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3>Send us a Message ✉️</h3>
+                    <p>Fill out the form and we'll get back to you soon!</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Your phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>What would you like?</label>
+                            <select required>
+                                <option value="">Select an option</option>
+                                <option>Place an Order</option>
+                                <option>Bulk Order Inquiry</option>
+                                <option>Catering / Party Order</option>
+                                <option>Feedback</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea placeholder="Tell us what's on your mind..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info-side">
+                    <h3>Let's Connect! 🤝</h3>
+                    <p>We're always happy to hear from our customers. Whether it's an order, feedback, or just a hello — reach out to us through any of these channels!</p>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-detail">
+                            <h4>Address</h4>
+                            <p>Malhar Sankul, Near Primary Health Centre, Pali</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-info-detail">
+                            <h4>Working Hours</h4>
+                            <p>Every day: 10:00 AM – 9:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="contact-info-detail">
+                            <h4>Follow Us</h4>
+                            <p>@momos_break on Instagram</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://instagram.com/momos_break" target="_blank" class="social-link instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link whatsapp" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="tel:+91" class="social-link phone" title="Call Us">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🥟 Momos Break</h3>
+                <p>You will get stuffing of LOVE in our momos ❤️ Handcrafted daily with the freshest ingredients by Sakshi Deshmukh in Pali.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/momos_break" target="_blank" class="social-link instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link whatsapp" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link facebook" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Menu</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu">Steam Momos</a></li>
+                    <li><a href="#menu">Fried Momos</a></li>
+                    <li><a href="#menu">Tandoori Momos</a></li>
+                    <li><a href="#menu">Gravy Momos</a></li>
+                    <li><a href="#menu">Cheese Momos</a></li>
+                    <li><a href="#menu">Kurkure Momos</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Malhar Sankul, Near PHC, Pali</p>
+                <p><i class="fas fa-clock"></i> 10:00 AM – 9:00 PM (Daily)</p>
+                <p><i class="fab fa-instagram"></i> @momos_break</p>
+                <p><i class="fas fa-heart"></i> 106+ Followers & Growing!</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 <strong>Momos Break</strong> by Sakshi Deshmukh 🥀 | Made with ❤️ in Pali</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/?text=Hi! I'd like to order from Momos Break 🥟" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // ====== MENU DATA ======
+        const menuItems = [
+            {
+                name: "Steam Momos",
+                desc: "Classic steamed momos with fresh veggie stuffing and our signature spicy chutney.",
+                price: "₹60",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&h=300&fit=crop",
+                badge: "Bestseller",
+                badgeClass: "",
+                rating: "4.9",
+                category: "veg"
+            },
+            {
+                name: "Fried Momos",
+                desc: "Crispy golden fried momos, perfectly crunchy outside and juicy inside.",
+                price: "₹70",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=400&h=300&fit=crop",
+                badge: "Popular",
+                badgeClass: "",
+                rating: "4.8",
+                category: "veg"
+            },
+            {
+                name: "Tandoori Momos",
+                desc: "Smoky tandoori flavored momos with a spicy marinade and grilled to perfection.",
+                price: "₹90",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?w=400&h=300&fit=crop",
+                badge: "🔥 Hot",
+                badgeClass: "",
+                rating: "4.9",
+                category: "special"
+            },
+            {
+                name: "Cheese Momos",
+                desc: "Loaded with melted cheese goodness. A cheesy delight in every bite!",
+                price: "₹100",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=300&fit=crop",
+                badge: "🧀 Cheesy",
+                badgeClass: "",
+                rating: "4.7",
+                category: "special"
+            },
+            {
+                name: "Gravy Momos",
+                desc: "Steamed momos dipped in a rich, spicy, tangy gravy. Pure comfort food!",
+                price: "₹80",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&h=300&fit=crop",
+                badge: "Veg",
+                badgeClass: "veg",
+                rating: "4.6",
+                category: "veg"
+            },
+            {
+                name: "Kurkure Momos",
+                desc: "Extra crispy coated momos with a unique crunchy texture you'll love!",
+                price: "₹80",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&h=300&fit=crop",
+                badge: "Crunchy",
+                badgeClass: "",
+                rating: "4.8",
+                category: "special"
+            },
+            {
+                name: "Chicken Steam Momos",
+                desc: "Juicy chicken stuffed momos steamed to perfection with special seasoning.",
+                price: "₹80",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=400&h=300&fit=crop",
+                badge: "Non-Veg",
+                badgeClass: "",
+                rating: "4.8",
+                category: "nonveg"
+            },
+            {
+                name: "Chicken Fried Momos",
+                desc: "Golden fried chicken momos, crispy outside with tender chicken filling inside.",
+                price: "₹90",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1569058242567-93de6f36f8e6?w=400&h=300&fit=crop",
+                badge: "Non-Veg",
+                badgeClass: "",
+                rating: "4.7",
+                category: "nonveg"
+            },
+            {
+                name: "Chicken Tandoori Momos",
+                desc: "Smoky tandoori chicken momos with fiery spices and char-grilled flavor.",
+                price: "₹110",
+                per: "per plate",
+                img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=300&fit=crop",
+                badge: "🔥 Premium",
+                badgeClass: "",
+                rating: "4.9",
+                category: "nonveg"
+            }
+        ];
+
+        // ====== RENDER MENU ======
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+            
+            grid.innerHTML = filtered.map((item, index) => `
+                <div class="menu-card" style="animation: fadeInUp 0.5s ease ${index * 0.1}s both;">
+                    <div class="menu-card-img-wrapper">
+                        <img src="${item.img}" alt="${item.name}" class="menu-card-img">
+                        <span class="menu-card-badge ${item.badgeClass}">${item.badge}</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">${item.name}</h3>
+                        <p class="menu-card-desc">${item.desc}</p>
+                        <div class="menu-card-footer">
+                            <div class="menu-card-price">${item.price} <small>/ ${item.per}</small></div>
+                            <div class="menu-card-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderMenu();
+
+        // ====== MENU TABS ======
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderMenu(tab.dataset.filter);
+            });
+        });
+
+        // ====== PRELOADER ======
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ====== NAVBAR SCROLL ======
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // ====== SCROLL TO TOP ======
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ====== MOBILE MENU ======
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+        });
+
+        mobileOverlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+            });
+        });
+
+        // ====== COUNTER ANIMATION ======
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + '+';
+                    }
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for counter animation
+        const counterSection = document.querySelector('.counter-section');
+        let counterAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterAnimated) {
+                    animateCounters();
+                    counterAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counterObserver.observe(counterSection);
+
+        // ====== SCROLL ANIMATIONS ======
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.about-grid, .specialty-card, .testimonial-card, .info-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            scrollObserver.observe(el);
+        });
+
+        // ====== FORM SUBMISSION ======
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent successfully! We\'ll get back to you soon 🥟');
+            e.target.reset();
+        });
+
+        // ====== TOAST NOTIFICATION ======
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ====== SMOOTH SCROLL FOR NAV LINKS ======
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ====== ACTIVE NAV LINK ON SCROLL ======
+        const sections = document.querySelectorAll('section[id]');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.opacity = '0.7';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
